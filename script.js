@@ -103,14 +103,17 @@ function verifierPlanete() {
         planeteActuelle = i;
         planeteAffichage.textContent = planetes[i].nom;
 
+        // on garde la planete en memoire avant le timeout
+        const planete = planetes[i];
+
         // fondu sortant
         carteHTML.style.opacity = "0";
 
-        // on attend puis on change la planete
         setTimeout(function() {
-          carteHTML.querySelector(".planete-emoji").textContent = planetes[i].nom.split(" ")[0];
-          carteHTML.querySelector(".planete-nom").textContent = planetes[i].nom.split(" ")[1];
-          carteHTML.querySelector(".planete-seuil").textContent = planetes[i].seuil + " étoiles";
+          const parties = planete.nom.split(" ");
+          carteHTML.querySelector(".planete-emoji").textContent = parties[0];
+          carteHTML.querySelector(".planete-nom").textContent = parties.slice(1).join(" ");
+          carteHTML.querySelector(".planete-seuil").textContent = planete.seuil + " étoiles";
           // fondu entrant
           carteHTML.style.opacity = "1";
         }, 500);
