@@ -1,0 +1,184 @@
+/* ---- GENERAL ---- */
+
+body {
+  margin: 0;
+  background-image: url(../images/galaxy4.jpg);
+  background-size: cover;        /* l'image couvre tout l'ecran */
+  background-position: center;   /* centree */
+  background-attachment: fixed;  /* elle bouge pas quand on scroll */
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;              /* pas de barre de scroll */
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+/* ---- ETOILES EN ARRIERE PLAN ---- */
+/* on utilise body::before pour ajouter des points blancs sur le fond */
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;    /* espacement entre les etoiles */
+  opacity: 0.5;                  /* un peu transparent */
+  z-index: -1;                   /* derriere tout */
+}
+
+/* ---- TITRE ---- */
+
+h1 {
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: 4px;           /* espace entre les lettres */
+}
+
+/* ---- SCORE ---- */
+
+#affichage {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ---- BOUTON FUSEE ---- */
+
+#clic {
+  font-size: 200px;
+  background: none;              /* pas de fond */
+  border: none;                  /* pas de bordure */
+  cursor: pointer;               /* curseur en main */
+  animation: flotter 2s ease-in-out infinite;  /* animation en boucle */
+  filter: drop-shadow(0 0 15px rgba(124, 111, 224, 0.8));  /* lueur violette */
+}
+
+/* animation qui fait monter et descendre la fusee */
+@keyframes flotter {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-15px); }
+}
+
+#clic:active {
+  animation: none;
+  transform: scale(0.85) rotate(20deg);  /* se retrecit et tourne au clic */
+}
+
+/* ---- SHOP ---- */
+
+/* grille de 2 boutons par ligne */
+.shop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+/* style de chaque bouton du shop */
+.shop button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 15px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(124, 111, 224, 0.4);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;          /* animation fluide au survol */
+  text-align: left;
+}
+
+/* quand on passe la souris sur un bouton */
+.shop button:hover {
+  background: rgba(124, 111, 224, 0.2);
+  border-color: rgba(124, 111, 224, 0.8);
+  box-shadow: 0 0 15px rgba(124, 111, 224, 0.3);
+}
+
+/* ---- LAYOUT 2 COLONNES ---- */
+
+/* le conteneur principal avec les 2 colonnes */
+#jeu {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  height: calc(100vh - 100px);  /* toute la hauteur de l'ecran moins le titre */
+}
+
+/* colonne gauche - prend 2x plus de place */
+#gauche {
+  flex: 2;
+  display: flex;
+  flex-direction: column;        /* elements les uns en dessous des autres */
+  align-items: center;           /* centres horizontalement */
+  justify-content: center;       /* centres verticalement */
+  gap: 15px;
+}
+
+/* colonne droite */
+#droite {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* titre de la colonne droite */
+#droite h2 {
+  font-size: 13px;
+  text-transform: uppercase;     /* lettres en majuscules */
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 5px;
+}
+
+/* ---- PLANETE ---- */
+
+/* la carte qui affiche la planete actuelle */
+.planete-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(124, 111, 224, 0.1);
+  border: 1px solid rgba(124, 111, 224, 0.4);
+  box-shadow: 0 0 15px rgba(124, 111, 224, 0.3);  /* lueur violette */
+}
+
+/* emoji de la planete */
+.planete-emoji {
+  font-size: 24px;
+}
+
+/* nom de la planete */
+.planete-nom {
+  flex: 1;                       /* prend toute la place disponible */
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* nombre d'etoiles necessaires */
+.planete-seuil {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
